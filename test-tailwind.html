@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Test</title>
+  </head>
+  <body>
+    <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-xl p-8 mb-8">
+          <h1 class="text-4xl font-bold text-gray-800 mb-4">Tailwind CSS PDF Test</h1>
+          <p class="text-lg text-gray-600 mb-6">This document demonstrates Tailwind CSS classes working in PDF generation.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-blue-500 text-white p-6 rounded-lg">
+              <h2 class="text-xl font-semibold mb-2">Card 1</h2>
+              <p class="text-blue-100">This is a blue card with white text.</p>
+            </div>
+
+            <div class="bg-green-500 text-white p-6 rounded-lg">
+              <h2 class="text-xl font-semibold mb-2">Card 2</h2>
+              <p class="text-green-100">This is a green card with white text.</p>
+            </div>
+          </div>
+
+          <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-6">
+            <p class="text-yellow-800"><strong>Note:</strong> This is a warning box with yellow styling.</p>
+          </div>
+
+          <table class="w-full border-collapse border border-gray-300">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="border border-gray-300 px-4 py-2 text-left">Name</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Email</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-gray-300 px-4 py-2">John Doe</td>
+                <td class="border border-gray-300 px-4 py-2">john@example.com</td>
+                <td class="border border-gray-300 px-4 py-2">
+                  <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm">Active</span>
+                </td>
+              </tr>
+              <tr class="bg-gray-50">
+                <td class="border border-gray-300 px-4 py-2">Jane Smith</td>
+                <td class="border border-gray-300 px-4 py-2">jane@example.com</td>
+                <td class="border border-gray-300 px-4 py-2">
+                  <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm">Inactive</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
