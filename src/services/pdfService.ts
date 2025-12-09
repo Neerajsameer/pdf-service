@@ -90,14 +90,12 @@ export class PDFService {
     return service._convertHTMLToPDF(html, options);
   }
 
-  private injectTailwindCSS(html: string): string {
-    // Check if Tailwind CSS is already included
-    if (html.includes("tailwindcss") || html.includes("@tailwind")) {
-      return html;
-    }
+  private injectExternalResources(html: string, includeTailwind: boolean): string {
+    let resources = "";
 
-    // Inject Tailwind CSS CDN
-    const tailwindCDN = `
+    // Tailwind CSS
+    if (includeTailwind && !(html.includes("tailwindcss") || html.includes("@tailwind"))) {
+      resources += `
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -106,12 +104,23 @@ export class PDFService {
         }
       }
     </script>`;
+    }
 
-    // Try to inject into head tag, otherwise prepend to body
+    // KaTeX CSS
+    if ((html.includes('class="katex"') || html.includes("katex-html")) && !html.includes("katex.min.css")) {
+      resources += `
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">`;
+    }
+
+    if (!resources) {
+      return html;
+    }
+
+    // Inject resources
     if (html.includes("<head>")) {
-      return html.replace("<head>", `<head>${tailwindCDN}`);
+      return html.replace("<head>", `<head>${resources}`);
     } else if (html.includes("<body>")) {
-      return html.replace("<body>", `<head>${tailwindCDN}</head><body>`);
+      return html.replace("<body>", `<head>${resources}</head><body>`);
     } else {
       // If no proper HTML structure, wrap the content
       return `<!DOCTYPE html>
@@ -120,7 +129,7 @@ export class PDFService {
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
               <title>PDF Document</title>
-              ${tailwindCDN}
+              ${resources}
             </head>
           <body>
             ${html}
@@ -135,7 +144,8 @@ export class PDFService {
 
     try {
       // Inject Tailwind CSS if requested (default: true)
-      const processedHtml = options?.includeTailwind !== false ? this.injectTailwindCSS(html) : html;
+      // Inject external resources (Tailwind, KaTeX) if needed
+      const processedHtml = this.injectExternalResources(html, options?.includeTailwind !== false);
 
       await page.setContent(processedHtml, {
         waitUntil: "networkidle0",
